@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 165 100% 4%;
+    --foreground: 180 10% 90%;
+
+    --card: 165 60% 6%;
+    --card-foreground: 180 10% 90%;
+
+    --popover: 165 60% 6%;
+    --popover-foreground: 180 10% 90%;
+
+    --primary: 272 82% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 316 100% 69%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 165 30% 12%;
+    --muted-foreground: 165 10% 50%;
+
+    --accent: 316 100% 69%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 165 20% 14%;
+    --input: 165 20% 14%;
+    --ring: 272 82% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 165 50% 5%;
+    --sidebar-foreground: 180 10% 70%;
+    --sidebar-primary: 272 82% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 165 30% 10%;
+    --sidebar-accent-foreground: 180 10% 90%;
+    --sidebar-border: 165 20% 14%;
+    --sidebar-ring: 272 82% 55%;
+
+    --neon-purple: 272 82% 55%;
+    --neon-pink: 316 100% 69%;
+    --glass-bg: 165 60% 6%;
+    --glass-border: 165 20% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/40 backdrop-blur-xl border border-glass-border/30;
+  }
+  .glass-strong {
+    @apply bg-card/60 backdrop-blur-2xl border border-glass-border/40;
+  }
+  .neon-glow-purple {
+    box-shadow: 0 0 15px hsla(272, 82%, 55%, 0.3), 0 0 30px hsla(272, 82%, 55%, 0.1);
+  }
+  .neon-glow-pink {
+    box-shadow: 0 0 15px hsla(316, 100%, 69%, 0.3), 0 0 30px hsla(316, 100%, 69%, 0.1);
+  }
+  .neon-glow-mixed {
+    box-shadow: 0 0 20px hsla(272, 82%, 55%, 0.25), 0 0 40px hsla(316, 100%, 69%, 0.15);
+  }
+  .gradient-border {
+    border-image: linear-gradient(135deg, hsl(272, 82%, 55%), hsl(316, 100%, 69%)) 1;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(272, 82%, 55%), hsl(316, 100%, 69%));
+  }
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(272, 82%, 55%), hsl(316, 100%, 69%));
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes particle-flow {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes led-flicker {
+  0%, 90%, 100% { opacity: 1; }
+  92% { opacity: 0.3; }
+  94% { opacity: 0.8; }
+  96% { opacity: 0.4; }
+}
+
+@keyframes waveform {
+  0% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0.3); }
+}
